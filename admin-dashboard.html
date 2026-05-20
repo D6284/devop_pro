@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Mondial Travel</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #FF6B35;
+            --secondary: #004E89;
+            --accent: #F7B801;
+            --dark: #1A1A2E;
+            --light: #F5F7FA;
+            --success: #06A77D;
+            --danger: #D62828;
+        }
+
+        body {
+            font-family: 'Sora', sans-serif;
+            background: var(--light);
+            color: var(--dark);
+        }
+
+        /* TOP BAR */
+        .admin-navbar {
+            background: linear-gradient(135deg, var(--secondary), #003d6b);
+            color: white;
+            padding: 1.5rem 0;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand-top {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: white;
+        }
+
+        .admin-badge {
+            background: linear-gradient(135deg, var(--danger), #ff4757);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .dropdown-menu {
+            border-radius: 15px;
+            border: none;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .dropdown-item {
+            color: var(--dark);
+            border-radius: 10px;
+            margin: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .dropdown-item:hover {
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.1), rgba(247, 184, 1, 0.1));
+            color: var(--primary);
+        }
+
+        /* SIDEBAR */
+        .admin-sidebar {
+            background: white;
+            min-height: calc(100vh - 80px);
+            padding: 2rem 1rem;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 80px;
+        }
+
+        .sidebar-item {
+            margin-bottom: 1rem;
+        }
+
+        .sidebar-link {
+            color: #666;
+            text-decoration: none;
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .sidebar-link:hover,
+        .sidebar-link.active {
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.1), rgba(247, 184, 1, 0.1));
+            color: var(--primary);
+        }
+
+        .sidebar-link i {
+            font-size: 1.3rem;
+        }
+
+        /* MAIN CONTENT */
+        .admin-main {
+            padding: 2rem;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .section-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            color: var(--dark);
+        }
+
+        /* STAT CARDS */
+        .stat-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            border-left: 4px solid var(--primary);
+            transition: all 0.3s ease;
+            margin-bottom: 1rem;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-icon {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .stat-number {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .stat-label {
+            color: #999;
+            font-size: 0.95rem;
+        }
+
+        /* TABLES */
+        .table-container {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+        }
+
+        .table {
+            margin-bottom: 0;
+        }
+
+        .table thead {
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.1), rgba(247, 184, 1, 0.1));
+            border-bottom: 2px solid #eee;
+        }
+
+        .table thead th {
+            font-weight: 600;
+            color: var(--dark);
+            padding: 1.5rem;
+            border: none;
+        }
+
+        .table tbody td {
+            padding: 1.5rem;
+            vertical-align: middle;
+            border-color: #eee;
+        }
+
+        .table tbody tr:hover {
+            background: rgba(255, 107, 53, 0.05);
+        }
+
+        /* BADGES */
+        .badge-vip {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        .badge-regular {
+            background: #ddd;
+            color: #666;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        .badge-luxury {
+            background: linear-gradient(135deg, var(--accent), var(--primary));
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        /* ACTION BUTTONS */
+        .btn-action {
+            padding: 6px 12px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-right: 0.5rem;
+        }
+
+        .btn-edit {
+            background: rgba(6, 168, 125, 0.1);
+            color: var(--success);
+        }
+
+        .btn-edit:hover {
+            background: rgba(6, 168, 125, 0.2);
+        }
+
+        .btn-delete {
+            background: rgba(214, 40, 40, 0.1);
+            color: var(--danger);
+        }
+
+        .btn-delete:hover {
+            background: rgba(214, 40, 40, 0.2);
+        }
+
+        .btn-view {
+            background: rgba(0, 78, 137, 0.1);
+            color: var(--secondary);
+        }
+
+        .btn-view:hover {
+            background: rgba(0, 78, 137, 0.2);
+        }
+
+        /* FORMS */
+        .form-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-control {
+            border: 2px solid #eee;
+            border-radius: 10px;
+            padding: 12px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: var(--light);
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            background: white;
+            box-shadow: 0 0 0 0.2rem rgba(255, 107, 53, 0.15);
+        }
+
+        /* MODAL */
+        .modal-header {
+            background: linear-gradient(135deg, var(--secondary), #003d6b);
+            color: white;
+            border: none;
+            border-radius: 20px 20px 0 0;
+        }
+
+        .modal-content {
+            border-radius: 20px;
+            border: none;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, var(--primary), #ff8c5a);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255, 107, 53, 0.3);
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 107, 53, 0.4);
+        }
+
+        /* ALERT */
+        .alert {
+            border-radius: 15px;
+            border: none;
+            margin-bottom: 1.5rem;
+        }
+
+        .alert-success {
+            background: rgba(6, 168, 125, 0.1);
+            color: var(--success);
+        }
+
+        .alert-danger {
+            background: rgba(214, 40, 40, 0.1);
+            color: var(--danger);
+        }
+
+        @media (max-width: 768px) {
+            .admin-sidebar {
+                position: fixed;
+                left: -300px;
+                width: 250px;
+                z-index: 1000;
+                transition: all 0.3s ease;
+            }
+
+            .admin-sidebar.show {
+                left: 0;
+            }
+
+            .stat-card {
+                margin-bottom: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- TOP BAR -->
+    <div class="admin-navbar">
+        <div class="container-fluid">
+            <div class="navbar-top">
+                <div class="brand-top"><i class="fas fa-cog me-2"></i>Mondial Admin</div>
+                <div style="display: flex; gap: 2rem; align-items: center;">
+                    <span class="admin-badge"><i class="fas fa-shield-alt me-2"></i>Administrator</span>
+                    <div class="dropdown">
+                        <button class="btn" style="color: white; font-size: 1.2rem;" data-bs-toggle="dropdown">
+                            <i class="fas fa-user-circle"></i>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="javascript:void(0)" onclick="showSection('profile')"><i class="fas fa-user me-2"></i>My Profile</a></li>
+                            <li><a class="dropdown-item" href="javascript:void(0)" onclick="showSection('change-password')"><i class="fas fa-lock me-2"></i>Change Password</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item text-danger" href="javascript:void(0)" onclick="handleAdminLogout()"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container-fluid">
+        <div class="row">
+            <!-- SIDEBAR -->
+            <div class="col-lg-3 admin-sidebar">
+                <div class="sidebar-item">
+                    <a href="javascript:void(0)" class="sidebar-link active" onclick="showSection('dashboard')">
+                        <i class="fas fa-chart-line"></i> Dashboard
+                    </a>
+                </div>
+                <div class="sidebar-item">
+                    <a href="javascript:void(0)" class="sidebar-link" onclick="showSection('buses')">
+                        <i class="fas fa-bus"></i> Manage Buses
+                    </a>
+                </div>
+                <div class="sidebar-item">
+                    <a href="javascript:void(0)" class="sidebar-link" onclick="showSection('drivers')">
+                        <i class="fas fa-user-tie"></i> Manage Drivers
+                    </a>
+                </div>
+                <div class="sidebar-item">
+                    <a href="javascript:void(0)" class="sidebar-link" onclick="showSection('routes')">
+                        <i class="fas fa-map-marked-alt"></i> Manage Routes
+                    </a>
+                </div>
+                <div class="sidebar-item">
+                    <a href="javascript:void(0)" class="sidebar-link" onclick="showSection('receipts')">
+                        <i class="fas fa-receipt"></i> View Receipts
+                    </a>
+                </div>
+                <div class="sidebar-item">
+                    <a href="javascript:void(0)" class="sidebar-link" onclick="showSection('profile')">
+                        <i class="fas fa-user"></i> My Profile
+                    </a>
+                </div>
+                <div class="sidebar-item">
+                    <a href="javascript:void(0)" class="sidebar-link" onclick="showSection('change-password')">
+                        <i class="fas fa-lock"></i> Change Password
+                    </a>
+                </div>
+            </div>
+
+            <!-- MAIN CONTENT -->
+            <div class="col-lg-9 admin-main">
+                <!-- DASHBOARD SECTION -->
+                <div id="dashboard" class="section active">
+                    <h2 class="section-title"><i class="fas fa-chart-line me-2"></i>Dashboard Overview</h2>
+                    
+                    <div class="row mb-4">
+                        <div class="col-md-6 col-lg-3">
+                            <div class="stat-card">
+                                <div class="stat-icon"><i class="fas fa-bus"></i></div>
+                                <div class="stat-number">12</div>
+                                <div class="stat-label">Total Buses</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-3">
+                            <div class="stat-card">
+                                <div class="stat-icon" style="color: var(--success);"><i class="fas fa-check-circle"></i></div>
+                                <div class="stat-number">847</div>
+                                <div class="stat-label">Total Bookings</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-3">
+                            <div class="stat-card">
+                                <div class="stat-icon" style="color: var(--accent);"><i class="fas fa-money-bill-wave"></i></div>
+                                <div class="stat-number">15.2M</div>
+                                <div class="stat-label">Total Revenue (FCFA)</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-3">
+                            <div class="stat-card">
+                                <div class="stat-icon" style="color: var(--danger);"><i class="fas fa-user-tie"></i></div>
+                                <div class="stat-number">8</div>
+                                <div class="stat-label">Active Drivers</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MANAGE BUSES SECTION -->
+                <div id="buses" class="section">
+                    <h2 class="section-title"><i class="fas fa-bus me-2"></i>Manage Buses</h2>
+                    
+                    <button class="btn btn-submit mb-4" onclick="showAddBusModal()"><i class="fas fa-plus me-2"></i>Add New Bus</button>
+                    
+                    <div class="table-container">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Bus Name</th>
+                                    <th>Type</th>
+                                    <th>Route</th>
+                                    <th>Price (FCFA)</th>
+                                    <th>Total Seats</th>
+                                    <th>Available</th>
+                                    <th>Driver</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Express Plus</strong></td>
+                                    <td><span class="badge-vip">VIP</span></td>
+                                    <td>Douala → Yaoundé</td>
+                                    <td>8,500</td>
+                                    <td>48</td>
+                                    <td><span style="color: var(--success); font-weight: 600;">12</span></td>
+                                    <td>Mr. Njomo</td>
+                                    <td>
+                                        <button class="btn-action btn-edit" onclick="editBus(1)"><i class="fas fa-edit"></i></button>
+                                        <button class="btn-action btn-delete" onclick="deleteBus(1)"><i class="fas fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Comfort Coach</strong></td>
+                                    <td><span class="badge-regular">Regular</span></td>
+                                    <td>Douala → Yaoundé</td>
+                                    <td>6,500</td>
+                                    <td>54</td>
+                                    <td><span style="color: var(--success); font-weight: 600;">5</span></td>
+                                    <td>Mr. Fru</td>
+                                    <td>
+                                        <button class="btn-action btn-edit" onclick="editBus(2)"><i class="fas fa-edit"></i></button>
+                                        <button class="btn-action btn-delete" onclick="deleteBus(2)"><i class="fas fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Luxury Express</strong></td>
+                                    <td><span class="badge-luxury">Luxury</span></td>
+                                    <td>Douala → Yaoundé</td>
+                                    <td>12,000</td>
+                                    <td>40</td>
+                                    <td><span style="color: var(--success); font-weight: 600;">18</span></td>
+                                    <td>Mr. Ambassa</td>
+                                    <td>
+                                        <button class="btn-action btn-edit" onclick="editBus(3)"><i class="fas fa-edit"></i></button>
+                                        <button class="btn-action btn-delete" onclick="deleteBus(3)"><i class="fas fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Royal Transport</strong></td>
+                                    <td><span class="badge-regular">Regular</span></td>
+                                    <td>Douala → Yaoundé</td>
+                                    <td>7,500</td>
+                                    <td>54</td>
+                                    <td><span style="color: var(--danger); font-weight: 600;">0 (FULL)</span></td>
+                                    <td>Mr. Tangwa</td>
+                                    <td>
+                                        <button class="btn-action btn-edit" onclick="editBus(4)"><i class="fas fa-edit"></i></button>
+                                        <button class="btn-action btn-delete" onclick="deleteBus(4)"><i class="fas fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- MANAGE DRIVERS SECTION -->
+                <div id="drivers" class="section">
+                    <h2 class="section-title"><i class="fas fa-user-tie me-2"></i>Manage Drivers</h2>
+                    
+                    <button class="btn btn-submit mb-4" onclick="showAddDriverModal()"><i class="fas fa-plus me-2"></i>Add New Driver</button>
+                    
+                    <div class="table-container">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Driver Name</th>
+                                    <th>License Number</th>
+                                    <th>License Expiry</th>
+                                    <th>Phone</th>
+                                    <th>Current Bus</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Mr. Njomo</strong></td>
+                                    <td>DL-2021-45678</td>
+                                    <td>2026-12-31</td>
+                                    <td>+237 6XX XXX XXX</td>
+                                    <td>Express Plus</td>
+                                    <td><span style="background: rgba(6, 168, 125, 0.1); color: var(--success); padding: 5px 10px; border-radius: 5px; font-weight: 600;">Active</span></td>
+                                    <td>
+                                        <button class="btn-action btn-edit" onclick="editDriver(1)"><i class="fas fa-edit"></i></button>
+                                        <button class="btn-action btn-view" onclick="viewLicense(1)"><i class="fas fa-file"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Mr. Fru</strong></td>
+                                    <td>DL-2020-23456</td>
+                                    <td>2026-08-15</td>
+                                    <td>+237 6XX XXX XXX</td>
+                                    <td>Comfort Coach</td>
+                                    <td><span style="background: rgba(6, 168, 125, 0.1); color: var(--success); padding: 5px 10px; border-radius: 5px; font-weight: 600;">Active</span></td>
+                                    <td>
+                                        <button class="btn-action btn-edit" onclick="editDriver(2)"><i class="fas fa-edit"></i></button>
+                                        <button class="btn-action btn-view" onclick="viewLicense(2)"><i class="fas fa-file"></i></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- MANAGE ROUTES SECTION -->
+                <div id="routes" class="section">
+                    <h2 class="section-title"><i class="fas fa-map-marked-alt me-2"></i>Manage Routes</h2>
+                    
+                    <button class="btn btn-submit mb-4" onclick="showAddRouteModal()"><i class="fas fa-plus me-2"></i>Add New Route</button>
+                    
+                    <div class="table-container">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Route Name</th>
+                                    <th>From</th>
+                                    <th>To</th>
+                                    <th>Distance (km)</th>
+                                    <th>Duration</th>
+                                    <th>Buses</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Douala - Yaoundé</strong></td>
+                                    <td>Douala</td>
+                                    <td>Yaoundé</td>
+                                    <td>250</td>
+                                    <td>3.5 hours</td>
+                                    <td><span style="background: rgba(0, 78, 137, 0.1); color: var(--secondary); padding: 5px 10px; border-radius: 5px; font-weight: 600;">4</span></td>
+                                    <td>
+                                        <button class="btn-action btn-edit" onclick="editRoute(1)"><i class="fas fa-edit"></i></button>
+                                        <button class="btn-action btn-delete" onclick="deleteRoute(1)"><i class="fas fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- RECEIPTS SECTION -->
+                <div id="receipts" class="section">
+                    <h2 class="section-title"><i class="fas fa-receipt me-2"></i>Payment Receipts</h2>
+                    
+                    <div id="receipts-content">
+                        <!-- Receipts will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- PROFILE SECTION -->
+                <div id="profile" class="section">
+                    <h2 class="section-title"><i class="fas fa-user me-2"></i>Admin Profile</h2>
+                    <div class="form-card">
+                        <div class="mb-3">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" class="form-control" value="Admin Manager" readonly>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Email Address</label>
+                            <input type="email" class="form-control" value="muna@gmail.com" readonly>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Role</label>
+                            <input type="text" class="form-control" value="Administrator" readonly>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CHANGE PASSWORD SECTION -->
+                <div id="change-password" class="section">
+                    <h2 class="section-title"><i class="fas fa-lock me-2"></i>Change Password</h2>
+                    <div class="form-card">
+                        <form onsubmit="handleChangePassword(event)">
+                            <div class="mb-3">
+                                <label class="form-label">Current Password</label>
+                                <input type="password" class="form-control" placeholder="Enter current password" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">New Password</label>
+                                <input type="password" class="form-control" placeholder="Enter new password" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Confirm New Password</label>
+                                <input type="password" class="form-control" placeholder="Confirm new password" required>
+                            </div>
+                            <button type="submit" class="btn-submit"><i class="fas fa-lock me-2"></i>Change Password</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODALS -->
+    <div class="modal fade" id="busModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="busModalLabel">Add New Bus</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form onsubmit="saveBus(event)">
+                        <div class="mb-3">
+                            <label class="form-label">Bus Name</label>
+                            <input type="text" class="form-control" placeholder="e.g., Express Plus" required>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Bus Type</label>
+                                <select class="form-control" required>
+                                    <option>VIP</option>
+                                    <option>Regular</option>
+                                    <option>Luxury</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Price per Person (FCFA)</label>
+                                <input type="number" class="form-control" placeholder="8500" required>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Total Seats</label>
+                                <input type="number" class="form-control" placeholder="48" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Available Seats</label>
+                                <input type="number" class="form-control" placeholder="48" required>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                            <button type="submit" class="btn-submit">Save Bus</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Check admin login on page load
+        window.addEventListener('load', function() {
+            const userType = localStorage.getItem('userType');
+            const userEmail = localStorage.getItem('userEmail');
+            
+            if (userType !== 'admin' || userEmail !== 'muna@gmail.com') {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            // Load receipts
+            loadReceipts();
+        });
+
+        // Show Section
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+            
+            document.querySelectorAll('.sidebar-link').forEach(link => link.classList.remove('active'));
+            event.target.closest('.sidebar-link').classList.add('active');
+
+            if (sectionId === 'receipts') {
+                loadReceipts();
+            }
+        }
+
+        // Bus Management
+        function showAddBusModal() {
+            document.getElementById('busModalLabel').textContent = 'Add New Bus';
+            const modal = new bootstrap.Modal(document.getElementById('busModal'));
+            modal.show();
+        }
+
+        function editBus(busId) {
+            document.getElementById('busModalLabel').textContent = 'Edit Bus';
+            const modal = new bootstrap.Modal(document.getElementById('busModal'));
+            modal.show();
+        }
+
+        function deleteBus(busId) {
+            if (confirm('Are you sure you want to delete this bus?')) {
+                showNotification('success', '✓ Bus deleted successfully!');
+            }
+        }
+
+        function saveBus(event) {
+            event.preventDefault();
+            showNotification('success', '✓ Bus saved successfully!');
+            bootstrap.Modal.getInstance(document.getElementById('busModal')).hide();
+        }
+
+        // Driver Management
+        function showAddDriverModal() {
+            alert('Add driver functionality - Upload license documents and manage driver information');
+        }
+
+        function editDriver(driverId) {
+            alert('Edit driver ' + driverId);
+        }
+
+        function viewLicense(driverId) {
+            showNotification('success', '✓ License document opened!');
+        }
+
+        // Route Management
+        function showAddRouteModal() {
+            alert('Add new route - Create routes between cities');
+        }
+
+        function editRoute(routeId) {
+            alert('Edit route ' + routeId);
+        }
+
+        function deleteRoute(routeId) {
+            if (confirm('Are you sure you want to delete this route?')) {
+                showNotification('success', '✓ Route deleted successfully!');
+            }
+        }
+
+        // Load Receipts from passenger bookings
+        function loadReceipts() {
+            const container = document.getElementById('receipts-content');
+            
+            // Get all registered users' receipts
+            const registeredUsers = JSON.parse(localStorage.getItem('registeredUsers') || '[]');
+            let allReceipts = [];
+
+            registeredUsers.forEach(user => {
+                const userReceipts = JSON.parse(localStorage.getItem('userReceipts_' + user.email) || '[]');
+                allReceipts = allReceipts.concat(userReceipts);
+            });
+
+            if (allReceipts.length === 0) {
+                container.innerHTML = '<div class="form-card"><p style="text-align: center; color: #999;"><i class="fas fa-inbox" style="font-size: 2rem; display: block; margin-bottom: 1rem;"></i>No receipts yet.</p></div>';
+                return;
+            }
+
+            let html = '<div class="table-container"><table class="table"><thead><tr><th>Reference</th><th>Passenger</th><th>Bus</th><th>Route</th><th>Seats</th><th>Amount (FCFA)</th><th>Date</th><th>Payment Method</th><th>Actions</th></tr></thead><tbody>';
+            
+            allReceipts.forEach(receipt => {
+                html += `<tr>
+                    <td><strong>${receipt.id}</strong></td>
+                    <td>John Doe</td>
+                    <td>${receipt.busName}</td>
+                    <td>${receipt.route}</td>
+                    <td>${receipt.seats.join(', ')}</td>
+                    <td>${receipt.total.toLocaleString()}</td>
+                    <td>${receipt.date}</td>
+                    <td><span style="background: rgba(255, 107, 53, 0.1); color: var(--primary); padding: 5px 10px; border-radius: 5px; font-weight: 600;">${receipt.paymentMethod}</span></td>
+                    <td>
+                        <button class="btn-action btn-view" onclick="printAdminReceipt('${receipt.id}')"><i class="fas fa-print"></i></button>
+                    </td>
+                </tr>`;
+            });
+
+            html += '</tbody></table></div>';
+            container.innerHTML = html;
+        }
+
+        // Print Receipt
+        function printAdminReceipt(receiptId) {
+            const printWindow = window.open('', '', 'height=600,width=800');
+            printWindow.document.write('<html><head><title>Receipt - ' + receiptId + '</title>');
+            printWindow.document.write('<style>body { font-family: Arial, sans-serif; margin: 20px; }</style>');
+            printWindow.document.write('</head><body>');
+            printWindow.document.write('<h2>MONDIAL TRAVEL - RECEIPT</h2>');
+            printWindow.document.write('<p><strong>Reference:</strong> ' + receiptId + '</p>');
+            printWindow.document.write('<p style="margin-top: 30px; color: #666;">Printed by: Mondial Admin</p>');
+            printWindow.document.write('</body></html>');
+            printWindow.document.close();
+            printWindow.print();
+        }
+
+        // Handle Change Password
+        function handleChangePassword(event) {
+            event.preventDefault();
+            showNotification('success', '✓ Password changed successfully!');
+        }
+
+        // Handle Logout
+        function handleAdminLogout() {
+            localStorage.removeItem('isLoggedIn');
+            localStorage.removeItem('userType');
+            localStorage.removeItem('userEmail');
+            localStorage.removeItem('userName');
+            localStorage.removeItem('userPhone');
+            localStorage.removeItem('userId');
+            window.location.href = 'index.html';
+        }
+
+        // Notification
+        function showNotification(type, message) {
+            const alertDiv = document.createElement('div');
+            alertDiv.className = `alert alert-${type}`;
+            alertDiv.innerHTML = message;
+            alertDiv.style.position = 'fixed';
+            alertDiv.style.top = '100px';
+            alertDiv.style.right = '20px';
+            alertDiv.style.zIndex = '9999';
+            alertDiv.style.minWidth = '300px';
+            
+            document.body.appendChild(alertDiv);
+            
+            setTimeout(() => alertDiv.remove(), 4000);
+        }
+    </script>
+</body>
+</html>

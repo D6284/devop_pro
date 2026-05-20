@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Passenger Dashboard - Mondial Travel</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #FF6B35;
+            --secondary: #004E89;
+            --accent: #F7B801;
+            --dark: #1A1A2E;
+            --light: #F5F7FA;
+            --success: #06A77D;
+        }
+
+        body {
+            font-family: 'Sora', sans-serif;
+            background: var(--light);
+            color: var(--dark);
+        }
+
+        /* TOP BAR */
+        .top-bar {
+            background: linear-gradient(135deg, var(--secondary), #003d6b);
+            color: white;
+            padding: 1.5rem 0;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand-top {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: white;
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .dropdown-menu {
+            border-radius: 15px;
+            border: none;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .dropdown-item {
+            color: var(--dark);
+            border-radius: 10px;
+            margin: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .dropdown-item:hover {
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.1), rgba(247, 184, 1, 0.1));
+            color: var(--primary);
+        }
+
+        /* SIDEBAR NAVIGATION */
+        .sidebar {
+            background: white;
+            min-height: calc(100vh - 80px);
+            padding: 2rem 1rem;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-item-sidebar {
+            margin-bottom: 1rem;
+        }
+
+        .nav-link-sidebar {
+            color: #666;
+            text-decoration: none;
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .nav-link-sidebar:hover,
+        .nav-link-sidebar.active {
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.1), rgba(247, 184, 1, 0.1));
+            color: var(--primary);
+        }
+
+        .nav-link-sidebar i {
+            font-size: 1.3rem;
+        }
+
+        /* MAIN CONTENT */
+        .main-content {
+            padding: 2rem;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .section-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            color: var(--dark);
+        }
+
+        /* SEARCH SECTION */
+        .search-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .search-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr auto;
+            gap: 1rem;
+            align-items: flex-end;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        .form-group input,
+        .form-group select {
+            padding: 12px;
+            border: 2px solid #eee;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: var(--light);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: white;
+        }
+
+        .btn-search {
+            background: linear-gradient(135deg, var(--primary), #ff8c5a);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255, 107, 53, 0.3);
+        }
+
+        .btn-search:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 107, 53, 0.4);
+        }
+
+        /* BUS CARDS */
+        .buses-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+            gap: 2rem;
+        }
+
+        .bus-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .bus-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+            border-color: var(--primary);
+        }
+
+        .bus-card-header {
+            background: linear-gradient(135deg, var(--secondary), #003d6b);
+            color: white;
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+        }
+
+        .bus-type-badge {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .bus-card-body {
+            padding: 1.5rem;
+        }
+
+        .bus-route {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .bus-route i {
+            color: var(--primary);
+            margin: 0 0.5rem;
+        }
+
+        .bus-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding: 1rem 0;
+            border-top: 1px solid #eee;
+            border-bottom: 1px solid #eee;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        .info-item i {
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+
+        .price-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .price {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .price-currency {
+            font-size: 0.9rem;
+            color: #999;
+        }
+
+        .seats-available {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--success);
+            font-weight: 600;
+        }
+
+        .seats-available.full {
+            color: #d62828;
+        }
+
+        .btn-book {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, var(--primary), #ff8c5a);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255, 107, 53, 0.3);
+        }
+
+        .btn-book:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 107, 53, 0.4);
+        }
+
+        .btn-book:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* SEAT SELECTOR MODAL */
+        .modal-header {
+            background: linear-gradient(135deg, var(--secondary), #003d6b);
+            color: white;
+            border: none;
+            border-radius: 20px 20px 0 0;
+        }
+
+        .modal-content {
+            border-radius: 20px;
+            border: none;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .seats-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 1rem;
+            margin: 2rem 0;
+            padding: 1.5rem;
+            background: var(--light);
+            border-radius: 15px;
+        }
+
+        .seat {
+            width: 100%;
+            aspect-ratio: 1;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: white;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        .seat:hover:not(.occupied) {
+            border-color: var(--primary);
+            background: rgba(255, 107, 53, 0.1);
+        }
+
+        .seat.selected {
+            background: linear-gradient(135deg, var(--primary), #ff8c5a);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .seat.occupied {
+            background: #eee;
+            color: #999;
+            cursor: not-allowed;
+        }
+
+        /* PAYMENT SECTION */
+        .payment-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .payment-method {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .payment-option {
+            padding: 1.5rem;
+            border: 2px solid #eee;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .payment-option:hover {
+            border-color: var(--primary);
+            background: rgba(255, 107, 53, 0.05);
+        }
+
+        .payment-option.selected {
+            border-color: var(--primary);
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.1), rgba(247, 184, 1, 0.1));
+        }
+
+        .payment-option i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .payment-option h5 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        /* RECEIPT */
+        .receipt {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .receipt-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 2px dashed #ddd;
+        }
+
+        .receipt-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .receipt-line {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            padding: 0.5rem 0;
+        }
+
+        .receipt-line label {
+            font-weight: 600;
+            color: #666;
+        }
+
+        .receipt-line .value {
+            color: var(--dark);
+            font-weight: 600;
+        }
+
+        .receipt-total {
+            display: flex;
+            justify-content: space-between;
+            padding: 1rem;
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.1), rgba(247, 184, 1, 0.1));
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+        }
+
+        .btn-print {
+            background: linear-gradient(135deg, var(--accent), var(--primary));
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-print:hover {
+            transform: translateY(-3px);
+        }
+
+        /* ALERT */
+        .alert {
+            border-radius: 15px;
+            border: none;
+            margin-bottom: 1.5rem;
+        }
+
+        .alert-success {
+            background: rgba(6, 168, 125, 0.1);
+            color: var(--success);
+        }
+
+        .alert-error {
+            background: rgba(214, 40, 40, 0.1);
+            color: #d62828;
+        }
+
+        .table-container {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+        }
+
+        .table {
+            margin-bottom: 0;
+        }
+
+        .table thead {
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.1), rgba(247, 184, 1, 0.1));
+            border-bottom: 2px solid #eee;
+        }
+
+        .table thead th {
+            font-weight: 600;
+            color: var(--dark);
+            padding: 1.5rem;
+            border: none;
+        }
+
+        .table tbody td {
+            padding: 1.5rem;
+            vertical-align: middle;
+            border-color: #eee;
+        }
+
+        .table tbody tr:hover {
+            background: rgba(255, 107, 53, 0.05);
+        }
+
+        .empty-state {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            color: #999;
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .search-form {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .buses-container {
+                grid-template-columns: 1fr;
+            }
+
+            .seats-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- TOP BAR -->
+    <div class="top-bar">
+        <div class="container-fluid">
+            <div class="navbar-top">
+                <div class="brand-top"><i class="fas fa-bus me-2"></i>Mondial Travel</div>
+                <div class="user-menu">
+                    <div class="user-info">
+                        <div>
+                            <div style="font-weight: 600;" id="user-display-name">John Doe</div>
+                            <div style="font-size: 0.85rem; opacity: 0.8;">Passenger</div>
+                        </div>
+                        <div class="user-avatar"><i class="fas fa-user"></i></div>
+                    </div>
+                    <div class="dropdown">
+                        <button class="btn" style="color: white;" data-bs-toggle="dropdown">
+                            <i class="fas fa-ellipsis-v"></i>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="javascript:void(0)" onclick="showSection('profile')"><i class="fas fa-user me-2"></i>My Profile</a></li>
+                            <li><a class="dropdown-item" href="javascript:void(0)" onclick="showSection('bookings')"><i class="fas fa-ticket-alt me-2"></i>My Bookings</a></li>
+                            <li><a class="dropdown-item" href="javascript:void(0)" onclick="showSection('change-password')"><i class="fas fa-lock me-2"></i>Change Password</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item text-danger" href="javascript:void(0)" onclick="handleLogout()"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container-fluid">
+        <div class="row">
+            <!-- SIDEBAR -->
+            <div class="col-lg-3 sidebar">
+                <div class="nav-item-sidebar">
+                    <a href="javascript:void(0)" class="nav-link-sidebar active" onclick="showSection('search')">
+                        <i class="fas fa-search"></i> Search Buses
+                    </a>
+                </div>
+                <div class="nav-item-sidebar">
+                    <a href="javascript:void(0)" class="nav-link-sidebar" onclick="showSection('bookings')">
+                        <i class="fas fa-ticket-alt"></i> My Bookings
+                    </a>
+                </div>
+                <div class="nav-item-sidebar">
+                    <a href="javascript:void(0)" class="nav-link-sidebar" onclick="showSection('receipts')">
+                        <i class="fas fa-receipt"></i> Receipts
+                    </a>
+                </div>
+                <div class="nav-item-sidebar">
+                    <a href="javascript:void(0)" class="nav-link-sidebar" onclick="showSection('profile')">
+                        <i class="fas fa-user"></i> My Profile
+                    </a>
+                </div>
+                <div class="nav-item-sidebar">
+                    <a href="javascript:void(0)" class="nav-link-sidebar" onclick="showSection('change-password')">
+                        <i class="fas fa-lock"></i> Change Password
+                    </a>
+                </div>
+            </div>
+
+            <!-- MAIN CONTENT -->
+            <div class="col-lg-9 main-content">
+                <!-- SEARCH SECTION -->
+                <div id="search" class="section active">
+                    <h2 class="section-title"><i class="fas fa-search me-2"></i>Find Your Perfect Bus</h2>
+                    
+                    <div class="search-card">
+                        <form class="search-form" onsubmit="searchBuses(event)">
+                            <div class="form-group">
+                                <label>From</label>
+                                <input type="text" placeholder="Departure city" value="Douala">
+                            </div>
+                            <div class="form-group">
+                                <label>To</label>
+                                <input type="text" placeholder="Destination city" value="Yaoundé">
+                            </div>
+                            <div class="form-group">
+                                <label>Date</label>
+                                <input type="date" value="2026-03-25">
+                            </div>
+                            <div class="form-group">
+                                <label>Passengers</label>
+                                <select>
+                                    <option>1</option>
+                                    <option selected>2</option>
+                                    <option>3</option>
+                                    <option>4</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn-search"><i class="fas fa-search"></i></button>
+                        </form>
+                    </div>
+
+                    <div class="buses-container" id="buses-list"></div>
+                </div>
+
+                <!-- BOOKINGS SECTION -->
+                <div id="bookings" class="section">
+                    <h2 class="section-title"><i class="fas fa-ticket-alt me-2"></i>My Bookings</h2>
+                    <div id="bookings-list"></div>
+                </div>
+
+                <!-- RECEIPTS SECTION -->
+                <div id="receipts" class="section">
+                    <h2 class="section-title"><i class="fas fa-receipt me-2"></i>My Receipts</h2>
+                    <div id="receipts-list"></div>
+                </div>
+
+                <!-- PROFILE SECTION -->
+                <div id="profile" class="section">
+                    <h2 class="section-title"><i class="fas fa-user me-2"></i>My Profile</h2>
+                    <div class="payment-card">
+                        <div class="form-group mb-3">
+                            <label>Full Name</label>
+                            <input type="text" class="form-control" id="profile-name" readonly style="border-radius: 10px;">
+                        </div>
+                        <div class="form-group mb-3">
+                            <label>Email Address</label>
+                            <input type="email" class="form-control" id="profile-email" readonly style="border-radius: 10px;">
+                        </div>
+                        <div class="form-group mb-3">
+                            <label>Phone Number</label>
+                            <input type="tel" class="form-control" id="profile-phone" readonly style="border-radius: 10px;">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CHANGE PASSWORD SECTION -->
+                <div id="change-password" class="section">
+                    <h2 class="section-title"><i class="fas fa-lock me-2"></i>Change Password</h2>
+                    <div class="payment-card">
+                        <form onsubmit="handleChangePassword(event)">
+                            <div class="form-group mb-3">
+                                <label>Current Password</label>
+                                <input type="password" class="form-control" placeholder="Enter current password" required style="border-radius: 10px;">
+                            </div>
+                            <div class="form-group mb-3">
+                                <label>New Password</label>
+                                <input type="password" class="form-control" placeholder="Enter new password" required style="border-radius: 10px;">
+                            </div>
+                            <div class="form-group mb-3">
+                                <label>Confirm New Password</label>
+                                <input type="password" class="form-control" placeholder="Confirm new password" required style="border-radius: 10px;">
+                            </div>
+                            <button type="submit" class="btn-print"><i class="fas fa-lock me-2"></i>Change Password</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SEAT SELECTOR MODAL -->
+    <div class="modal fade" id="seatModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="seatModalLabel">Select Your Seats - <span id="bus-name"></span></h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p style="text-align: center; margin-bottom: 1.5rem; color: #666;">Click on available seats to select them</p>
+                    <div class="seats-grid" id="seats-grid"></div>
+                    <div style="margin-top: 1.5rem; padding: 1rem; background: var(--light); border-radius: 10px;">
+                        <p>Selected Seats: <strong id="selected-seats">None</strong></p>
+                        <p>Total: <strong id="seats-total-price">0</strong> FCFA</p>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" style="background: linear-gradient(135deg, var(--primary), #ff8c5a); border: none;" onclick="proceedToPayment()">Proceed to Payment</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAYMENT MODAL -->
+    <div class="modal fade" id="paymentModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Select Payment Method</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="payment-method">
+                        <div class="payment-option" onclick="selectPaymentMethod('mtn')">
+                            <i class="fas fa-mobile-alt"></i>
+                            <h5>MTN MOMO</h5>
+                            <p style="font-size: 0.9rem; color: #999;">Mobile Money</p>
+                        </div>
+                        <div class="payment-option" onclick="selectPaymentMethod('orange')">
+                            <i class="fas fa-mobile-alt"></i>
+                            <h5>Orange MOMO</h5>
+                            <p style="font-size: 0.9rem; color: #999;">Mobile Money</p>
+                        </div>
+                    </div>
+                    <div style="background: var(--light); padding: 1.5rem; border-radius: 10px; margin-bottom: 1.5rem;">
+                        <p style="margin-bottom: 1rem;"><strong>Payment Summary</strong></p>
+                        <p style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                            <span>Subtotal:</span>
+                            <span id="payment-subtotal">0</span>
+                        </p>
+                        <p style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                            <span>Tax (5%):</span>
+                            <span id="payment-tax">0</span>
+                        </p>
+                        <p style="display: flex; justify-content: space-between; font-weight: 700; font-size: 1.2rem; color: var(--primary);">
+                            <span>Total:</span>
+                            <span id="payment-total">0 FCFA</span>
+                        </p>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" style="background: linear-gradient(135deg, var(--primary), #ff8c5a); border: none;" onclick="processPayment()">Pay Now</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const buses = [
+            { id: 1, name: 'Express Plus', from: 'Douala', to: 'Yaoundé', time: '08:00 AM', duration: '3h 30m', price: 8500, type: 'VIP', seats: 48, available: 12, driver: 'Mr. Njomo', rating: 4.8 },
+            { id: 2, name: 'Comfort Coach', from: 'Douala', to: 'Yaoundé', time: '10:30 AM', duration: '3h 30m', price: 6500, type: 'Regular', seats: 54, available: 5, driver: 'Mr. Fru', rating: 4.5 },
+            { id: 3, name: 'Luxury Express', from: 'Douala', to: 'Yaoundé', time: '02:00 PM', duration: '3h 15m', price: 12000, type: 'Luxury', seats: 40, available: 18, driver: 'Mr. Ambassa', rating: 4.9 },
+            { id: 4, name: 'Royal Transport', from: 'Douala', to: 'Yaoundé', time: '06:00 PM', duration: '3h 30m', price: 7500, type: 'Regular', seats: 54, available: 0, driver: 'Mr. Tangwa', rating: 4.6 }
+        ];
+
+        let selectedBus = null, selectedSeats = [], selectedPaymentMethod = null, currentUser = null, userBookings = [];
+
+        window.addEventListener('load', function() {
+            const userEmail = localStorage.getItem('userEmail');
+            const userName = localStorage.getItem('userName');
+            const userPhone = localStorage.getItem('userPhone');
+            const userType = localStorage.getItem('userType');
+            
+            if (!userEmail || userType !== 'passenger') {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            currentUser = { email: userEmail, name: userName, phone: userPhone };
+            document.getElementById('user-display-name').textContent = userName;
+            document.getElementById('profile-name').value = userName;
+            document.getElementById('profile-email').value = userEmail;
+            document.getElementById('profile-phone').value = userPhone;
+
+            loadUserBookings();
+            searchBuses(new Event('submit'));
+        });
+
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+            
+            document.querySelectorAll('.nav-link-sidebar').forEach(link => link.classList.remove('active'));
+            event.target.closest('.nav-link-sidebar').classList.add('active');
+
+            if (sectionId === 'receipts') loadReceipts();
+            else if (sectionId === 'bookings') loadUserBookings();
+        }
+
+        function searchBuses(event) {
+            if (event) event.preventDefault();
+            const list = document.getElementById('buses-list');
+            list.innerHTML = '';
+
+            buses.forEach(bus => {
+                const availabilityClass = bus.available === 0 ? 'full' : '';
+                const busHTML = `
+                    <div class="bus-card">
+                        <div class="bus-card-header">
+                            <div>
+                                <h4 style="margin: 0; margin-bottom: 0.5rem;">${bus.name}</h4>
+                                <div style="font-size: 0.9rem; opacity: 0.9;"><i class="fas fa-star me-1" style="color: var(--accent);"></i>${bus.rating}</div>
+                            </div>
+                            <div class="bus-type-badge">${bus.type}</div>
+                        </div>
+                        <div class="bus-card-body">
+                            <div class="bus-route">
+                                <span>${bus.from}</span>
+                                <i class="fas fa-arrow-right"></i>
+                                <span>${bus.to}</span>
+                            </div>
+                            <div class="bus-info">
+                                <div class="info-item">
+                                    <i class="fas fa-clock"></i>
+                                    <div>
+                                        <div style="font-weight: 600;">${bus.time}</div>
+                                        <div style="font-size: 0.85rem;">${bus.duration}</div>
+                                    </div>
+                                </div>
+                                <div class="info-item">
+                                    <i class="fas fa-user-tie"></i>
+                                    <div>${bus.driver}</div>
+                                </div>
+                                <div class="info-item">
+                                    <i class="fas fa-chair"></i>
+                                    <div>${bus.seats} Seats</div>
+                                </div>
+                                <div class="info-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    <div class="seats-available ${availabilityClass}">
+                                        ${bus.available === 0 ? 'FULL' : bus.available + ' Available'}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="price-section">
+                                <div>
+                                    <div class="price">${bus.price}</div>
+                                    <div class="price-currency">FCFA per person</div>
+                                </div>
+                                <button class="btn-book" ${bus.available === 0 ? 'disabled' : ''} onclick="selectBus(${bus.id})">
+                                    ${bus.available === 0 ? 'SOLD OUT' : 'Select Seats'}
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                list.innerHTML += busHTML;
+            });
+        }
+
+        function selectBus(busId) {
+            selectedBus = buses.find(b => b.id === busId);
+            selectedSeats = [];
+            generateSeats();
+            const seatModal = new bootstrap.Modal(document.getElementById('seatModal'));
+            document.getElementById('bus-name').textContent = selectedBus.name;
+            seatModal.show();
+        }
+
+        function generateSeats() {
+            const grid = document.getElementById('seats-grid');
+            grid.innerHTML = '';
+            
+            for (let i = 1; i <= selectedBus.seats; i++) {
+                const isOccupied = Math.random() > 0.7;
+                const seat = document.createElement('div');
+                seat.className = 'seat' + (isOccupied ? ' occupied' : '');
+                seat.textContent = i;
+                seat.onclick = () => toggleSeat(i, seat, !isOccupied);
+                grid.appendChild(seat);
+            }
+        }
+
+        function toggleSeat(seatNum, element, available) {
+            if (!available) return;
+            
+            if (element.classList.contains('selected')) {
+                element.classList.remove('selected');
+                selectedSeats = selectedSeats.filter(s => s !== seatNum);
+            } else {
+                element.classList.add('selected');
+                selectedSeats.push(seatNum);
+            }
+            
+            updateSeatsDisplay();
+        }
+
+        function updateSeatsDisplay() {
+            document.getElementById('selected-seats').textContent = selectedSeats.length > 0 ? selectedSeats.join(', ') : 'None';
+            const total = selectedSeats.length * selectedBus.price;
+            document.getElementById('seats-total-price').textContent = total.toLocaleString();
+        }
+
+        function proceedToPayment() {
+            if (selectedSeats.length === 0) {
+                showNotification('error', '✗ Please select at least one seat');
+                return;
+            }
+            
+            const subtotal = selectedSeats.length * selectedBus.price;
+            const tax = Math.round(subtotal * 0.05);
+            const total = subtotal + tax;
+            
+            document.getElementById('payment-subtotal').textContent = subtotal.toLocaleString() + ' FCFA';
+            document.getElementById('payment-tax').textContent = tax.toLocaleString() + ' FCFA';
+            document.getElementById('payment-total').textContent = total.toLocaleString() + ' FCFA';
+            
+            const seatModal = bootstrap.Modal.getInstance(document.getElementById('seatModal'));
+            seatModal.hide();
+            
+            const paymentModal = new bootstrap.Modal(document.getElementById('paymentModal'));
+            paymentModal.show();
+        }
+
+        function selectPaymentMethod(method) {
+            selectedPaymentMethod = method;
+            document.querySelectorAll('.payment-option').forEach(opt => opt.classList.remove('selected'));
+            event.target.closest('.payment-option').classList.add('selected');
+        }
+
+        function processPayment() {
+            if (!selectedPaymentMethod) {
+                showNotification('error', '✗ Please select a payment method');
+                return;
+            }
+            
+            const paymentModal = bootstrap.Modal.getInstance(document.getElementById('paymentModal'));
+            paymentModal.hide();
+            
+            const booking = {
+                id: 'MOND-' + Math.floor(Math.random()*1000000),
+                busId: selectedBus.id,
+                busName: selectedBus.name,
+                route: selectedBus.from + ' → ' + selectedBus.to,
+                seats: selectedSeats,
+                seatCount: selectedSeats.length,
+                date: new Date().toLocaleDateString(),
+                time: selectedBus.time,
+                price: selectedBus.price,
+                subtotal: selectedSeats.length * selectedBus.price,
+                tax: Math.round(selectedSeats.length * selectedBus.price * 0.05),
+                total: selectedSeats.length * selectedBus.price + Math.round(selectedSeats.length * selectedBus.price * 0.05),
+                paymentMethod: selectedPaymentMethod === 'mtn' ? 'MTN MOMO' : 'Orange MOMO',
+                status: 'Confirmed'
+            };
+
+            userBookings.push(booking);
+            localStorage.setItem('userBookings_' + currentUser.email, JSON.stringify(userBookings));
+
+            let receipts = JSON.parse(localStorage.getItem('userReceipts_' + currentUser.email) || '[]');
+            receipts.push(booking);
+            localStorage.setItem('userReceipts_' + currentUser.email, JSON.stringify(receipts));
+
+            showNotification('success', '✓ Payment successful! Your booking is confirmed.');
+            
+            setTimeout(() => {
+                selectedSeats = [];
+                selectedPaymentMethod = null;
+                showSection('receipts');
+            }, 2000);
+        }
+
+        function loadUserBookings() {
+            const bookings = localStorage.getItem('userBookings_' + currentUser.email);
+            userBookings = bookings ? JSON.parse(bookings) : [];
+
+            const list = document.getElementById('bookings-list');
+            if (userBookings.length === 0) {
+                list.innerHTML = '<div class="empty-state"><i class="fas fa-inbox"></i><p>No bookings yet. Start searching for buses!</p></div>';
+                return;
+            }
+
+            let html = '<div class="table-container"><table class="table"><thead><tr><th>Booking Ref</th><th>Bus</th><th>Route</th><th>Seats</th><th>Date</th><th>Total</th><th>Status</th></tr></thead><tbody>';
+            
+            userBookings.forEach(booking => {
+                html += `<tr><td><strong>${booking.id}</strong></td><td>${booking.busName}</td><td>${booking.route}</td><td>${booking.seats.join(', ')}</td><td>${booking.date}</td><td>${booking.total.toLocaleString()} FCFA</td><td><span style="background: rgba(6, 168, 125, 0.1); color: var(--success); padding: 5px 10px; border-radius: 5px; font-weight: 600;">${booking.status}</span></td></tr>`;
+            });
+
+            html += '</tbody></table></div>';
+            list.innerHTML = html;
+        }
+
+        function loadReceipts() {
+            const receipts = localStorage.getItem('userReceipts_' + currentUser.email);
+            const userReceipts = receipts ? JSON.parse(receipts) : [];
+
+            const list = document.getElementById('receipts-list');
+            if (userReceipts.length === 0) {
+                list.innerHTML = '<div class="empty-state"><i class="fas fa-receipt"></i><p>No receipts yet.</p></div>';
+                return;
+            }
+
+            let html = '';
+            userReceipts.forEach((receipt, index) => {
+                html += `
+                    <div class="receipt" style="margin-bottom: 2rem;">
+                        <div class="receipt-header">
+                            <div class="receipt-title"><i class="fas fa-check-circle" style="color: var(--success);"></i> Booking Confirmed</div>
+                            <p style="color: #999; margin-top: 0.5rem;">Reference: ${receipt.id}</p>
+                        </div>
+                        
+                        <div class="receipt-line"><label>Bus Name:</label><div class="value">${receipt.busName}</div></div>
+                        <div class="receipt-line"><label>Route:</label><div class="value">${receipt.route}</div></div>
+                        <div class="receipt-line"><label>Departure:</label><div class="value">${receipt.time}</div></div>
+                        <div class="receipt-line"><label>Seat Numbers:</label><div class="value">${receipt.seats.join(', ')}</div></div>
+                        <div class="receipt-line"><label>Passenger Name:</label><div class="value">${currentUser.name}</div></div>
+                        <div class="receipt-line"><label>Phone:</label><div class="value">${currentUser.phone}</div></div>
+                        
+                        <div style="margin: 1.5rem 0; padding: 1rem 0; border-top: 2px dashed #ddd; border-bottom: 2px dashed #ddd;">
+                            <div class="receipt-line"><label>Subtotal (${receipt.seatCount} seat${receipt.seatCount > 1 ? 's' : '}):</label><div class="value">${receipt.subtotal.toLocaleString()} FCFA</div></div>
+                            <div class="receipt-line"><label>Tax (5%):</label><div class="value">${receipt.tax.toLocaleString()} FCFA</div></div>
+                        </div>
+                        
+                        <div class="receipt-total"><span>TOTAL:</span><span>${receipt.total.toLocaleString()} FCFA</span></div>
+                        <div class="receipt-line" style="border: none; padding-top: 1rem;"><label>Payment Method:</label><div class="value">${receipt.paymentMethod}</div></div>
+                        
+                        <button class="btn-print" onclick="printReceipt(${index})"><i class="fas fa-print me-2"></i>Print Receipt</button>
+                    </div>
+                `;
+            });
+
+            list.innerHTML = html;
+        }
+
+        function printReceipt(index) {
+            const receipts = JSON.parse(localStorage.getItem('userReceipts_' + currentUser.email) || '[]');
+            const receipt = receipts[index];
+
+            const printWindow = window.open('', '', 'height=600,width=800');
+            printWindow.document.write('<html><head><title>Receipt - ' + receipt.id + '</title>');
+            printWindow.document.write('<style>body { font-family: Arial, sans-serif; margin: 20px; } .receipt-line { display: flex; justify-content: space-between; margin-bottom: 10px; } .receipt-total { font-weight: bold; font-size: 1.2em; margin-top: 20px; padding-top: 10px; border-top: 2px solid #000; }</style>');
+            printWindow.document.write('</head><body>');
+            printWindow.document.write('<h2>MONDIAL TRAVEL - RECEIPT</h2>');
+            printWindow.document.write('<p><strong>Reference:</strong> ' + receipt.id + '</p>');
+            printWindow.document.write('<p><strong>Bus:</strong> ' + receipt.busName + '</p>');
+            printWindow.document.write('<p><strong>Route:</strong> ' + receipt.route + '</p>');
+            printWindow.document.write('<p><strong>Seats:</strong> ' + receipt.seats.join(', ') + '</p>');
+            printWindow.document.write('<p><strong>Time:</strong> ' + receipt.time + '</p>');
+            printWindow.document.write('<p><strong>Passenger:</strong> ' + currentUser.name + '</p>');
+            printWindow.document.write('<p><strong>Phone:</strong> ' + currentUser.phone + '</p>');
+            printWindow.document.write('<div class="receipt-total">TOTAL: ' + receipt.total.toLocaleString() + ' FCFA</div>');
+            printWindow.document.write('<p><strong>Payment Method:</strong> ' + receipt.paymentMethod + '</p>');
+            printWindow.document.write('<p style="margin-top: 30px; color: #666;">Thank you for your booking with Mondial Travel!</p>');
+            printWindow.document.write('</body></html>');
+            printWindow.document.close();
+            printWindow.print();
+        }
+
+        function handleChangePassword(event) {
+            event.preventDefault();
+            showNotification('success', '✓ Password changed successfully!');
+        }
+
+        function handleLogout() {
+            localStorage.removeItem('isLoggedIn');
+            localStorage.removeItem('userType');
+            localStorage.removeItem('userEmail');
+            localStorage.removeItem('userName');
+            localStorage.removeItem('userPhone');
+            localStorage.removeItem('userId');
+            window.location.href = 'index.html';
+        }
+
+        function showNotification(type, message) {
+            const alertDiv = document.createElement('div');
+            alertDiv.className = `alert alert-${type}`;
+            alertDiv.innerHTML = message;
+            alertDiv.style.position = 'fixed';
+            alertDiv.style.top = '100px';
+            alertDiv.style.right = '20px';
+            alertDiv.style.zIndex = '9999';
+            alertDiv.style.minWidth = '300px';
+            
+            document.body.appendChild(alertDiv);
+            
+            setTimeout(() => alertDiv.remove(), 4000);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mondial Travel - Login & Register</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #FF6B35;
+            --secondary: #004E89;
+            --accent: #F7B801;
+            --dark: #1A1A2E;
+            --light: #F5F7FA;
+            --success: #06A77D;
+        }
+
+        body {
+            font-family: 'Sora', sans-serif;
+            background: linear-gradient(135deg, var(--secondary), var(--dark));
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark);
+        }
+
+        .auth-container {
+            width: 100%;
+            max-width: 450px;
+            padding: 2rem;
+        }
+
+        .auth-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: slideUp 0.5s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .brand-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .brand-header h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent), var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .brand-header .icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .role-selector {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 2rem;
+        }
+
+        .role-btn {
+            flex: 1;
+            padding: 1rem;
+            border: 2px solid #eee;
+            background: transparent;
+            border-radius: 15px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            color: #999;
+        }
+
+        .role-btn.active {
+            border-color: var(--primary);
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.1), rgba(247, 184, 1, 0.1));
+            color: var(--primary);
+        }
+
+        .role-btn:hover {
+            border-color: var(--primary);
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .form-control {
+            border: 2px solid #eee;
+            border-radius: 12px;
+            padding: 12px 15px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: var(--light);
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            background: white;
+            box-shadow: 0 0 0 0.2rem rgba(255, 107, 53, 0.15);
+        }
+
+        .password-toggle {
+            position: relative;
+        }
+
+        .password-toggle .toggle-btn {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #999;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+
+        .form-control.password {
+            padding-right: 45px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: linear-gradient(135deg, var(--primary), #ff8c5a);
+            color: white;
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.3);
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255, 107, 53, 0.4);
+        }
+
+        .remember-forgot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .remember-forgot a {
+            color: var(--primary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .remember-forgot a:hover {
+            text-decoration: underline;
+        }
+
+        .form-check-input {
+            border-color: #ddd;
+            cursor: pointer;
+        }
+
+        .form-check-input:checked {
+            background-color: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .form-check-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 0.25rem rgba(255, 107, 53, 0.25);
+        }
+
+        .toggle-auth {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: #666;
+        }
+
+        .toggle-auth a {
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .toggle-auth a:hover {
+            color: var(--secondary);
+        }
+
+        .alert {
+            border-radius: 12px;
+            border: none;
+            margin-bottom: 1.5rem;
+        }
+
+        .alert-success {
+            background: rgba(6, 168, 125, 0.1);
+            color: var(--success);
+        }
+
+        .alert-error {
+            background: rgba(214, 40, 40, 0.1);
+            color: #d62828;
+        }
+
+        @media (max-width: 576px) {
+            .auth-card {
+                padding: 1.5rem;
+            }
+
+            .brand-header h1 {
+                font-size: 1.8rem;
+            }
+
+            .role-selector {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="brand-header">
+                <div class="icon"><i class="fas fa-bus"></i></div>
+                <h1>Mondial</h1>
+                <p style="color: #999; margin: 0;">Travel with Confidence</p>
+            </div>
+
+            <!-- ROLE SELECTOR -->
+            <div class="role-selector">
+                <button class="role-btn active" data-role="passenger">
+                    <i class="fas fa-user me-2"></i>Passenger
+                </button>
+                <button class="role-btn" data-role="admin">
+                    <i class="fas fa-lock me-2"></i>Admin
+                </button>
+            </div>
+
+            <!-- PASSENGER TAB -->
+            <div id="passenger-tab" class="tab-content active">
+                <div id="passenger-login" class="auth-form">
+                    <h3 style="font-family: 'Poppins', sans-serif; font-weight: 700; margin-bottom: 1.5rem;">Passenger Login</h3>
+                    <form onsubmit="handlePassengerLogin(event)">
+                        <div class="form-group">
+                            <label class="form-label" for="passenger-email">Email Address</label>
+                            <input type="email" class="form-control" id="passenger-email" placeholder="your@email.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="passenger-password">Password</label>
+                            <div class="password-toggle">
+                                <input type="password" class="form-control password" id="passenger-password" placeholder="Enter your password" required>
+                                <button type="button" class="toggle-btn" onclick="togglePassword('passenger-password')">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="remember-forgot">
+                            <label class="form-check">
+                                <input type="checkbox" class="form-check-input">
+                                <span class="form-check-label">Remember me</span>
+                            </label>
+                            <a href="#" onclick="showForgotPassword()">Forgot Password?</a>
+                        </div>
+                        <button type="submit" class="btn-submit">Login</button>
+                    </form>
+                    <div class="toggle-auth">
+                        Don't have an account? <a onclick="switchForm('register')">Register Here</a>
+                    </div>
+                </div>
+
+                <div id="passenger-register" class="auth-form" style="display: none;">
+                    <h3 style="font-family: 'Poppins', sans-serif; font-weight: 700; margin-bottom: 1.5rem;">Create Passenger Account</h3>
+                    <form onsubmit="handlePassengerRegister(event)">
+                        <div class="form-group">
+                            <label class="form-label" for="passenger-name">Full Name</label>
+                            <input type="text" class="form-control" id="passenger-name" placeholder="John Doe" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="passenger-phone">Phone Number</label>
+                            <input type="tel" class="form-control" id="passenger-phone" placeholder="+237 6XX XXX XXX" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="passenger-reg-email">Email Address</label>
+                            <input type="email" class="form-control" id="passenger-reg-email" placeholder="your@email.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="passenger-reg-password">Password</label>
+                            <div class="password-toggle">
+                                <input type="password" class="form-control password" id="passenger-reg-password" placeholder="Create a password" required>
+                                <button type="button" class="toggle-btn" onclick="togglePassword('passenger-reg-password')">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="passenger-confirm-password">Confirm Password</label>
+                            <div class="password-toggle">
+                                <input type="password" class="form-control password" id="passenger-confirm-password" placeholder="Confirm password" required>
+                                <button type="button" class="toggle-btn" onclick="togglePassword('passenger-confirm-password')">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-check">
+                                <input type="checkbox" class="form-check-input" required>
+                                <span class="form-check-label">I agree to the Terms & Conditions</span>
+                            </label>
+                        </div>
+                        <button type="submit" class="btn-submit">Create Account</button>
+                    </form>
+                    <div class="toggle-auth">
+                        Already have an account? <a onclick="switchForm('login')">Login Here</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ADMIN TAB -->
+            <div id="admin-tab" class="tab-content" style="display: none;">
+                <div id="admin-login" class="auth-form">
+                    <h3 style="font-family: 'Poppins', sans-serif; font-weight: 700; margin-bottom: 1.5rem;">Admin Login</h3>
+                    <form onsubmit="handleAdminLogin(event)">
+                        <div class="form-group">
+                            <label class="form-label" for="admin-email">Admin Email</label>
+                            <input type="email" class="form-control" id="admin-email" placeholder="admin@mondial.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="admin-password">Password</label>
+                            <div class="password-toggle">
+                                <input type="password" class="form-control password" id="admin-password" placeholder="Enter your password" required>
+                                <button type="button" class="toggle-btn" onclick="togglePassword('admin-password')">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="remember-forgot">
+                            <label class="form-check">
+                                <input type="checkbox" class="form-check-input">
+                                <span class="form-check-label">Remember me</span>
+                            </label>
+                            <a href="#" onclick="showForgotPassword()">Forgot Password?</a>
+                        </div>
+                        <button type="submit" class="btn-submit">Login</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- FORGOT PASSWORD -->
+            <div id="forgot-password" class="auth-form" style="display: none;">
+                <h3 style="font-family: 'Poppins', sans-serif; font-weight: 700; margin-bottom: 1.5rem;">Reset Password</h3>
+                <p style="color: #666; margin-bottom: 1.5rem;">Enter your email address and we'll send you instructions to reset your password.</p>
+                <form onsubmit="handlePasswordReset(event)">
+                    <div class="form-group">
+                        <label class="form-label" for="reset-email">Email Address</label>
+                        <input type="email" class="form-control" id="reset-email" placeholder="your@email.com" required>
+                    </div>
+                    <button type="submit" class="btn-submit">Send Reset Link</button>
+                </form>
+                <div class="toggle-auth">
+                    <a onclick="hideForgotPassword()">Back to Login</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Role Selection
+        document.querySelectorAll('.role-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.role-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                
+                const role = this.dataset.role;
+                document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+                document.getElementById(role + '-tab').classList.add('active');
+            });
+        });
+
+        // Password Toggle
+        function togglePassword(fieldId) {
+            const field = document.getElementById(fieldId);
+            const toggle = event.target.closest('.toggle-btn');
+            if (field.type === 'password') {
+                field.type = 'text';
+                toggle.innerHTML = '<i class="fas fa-eye-slash"></i>';
+            } else {
+                field.type = 'password';
+                toggle.innerHTML = '<i class="fas fa-eye"></i>';
+            }
+        }
+
+        // Switch Between Login and Register
+        function switchForm(formType) {
+            const passengerLogin = document.getElementById('passenger-login');
+            const passengerRegister = document.getElementById('passenger-register');
+            
+            if (formType === 'register') {
+                passengerLogin.style.display = 'none';
+                passengerRegister.style.display = 'block';
+            } else {
+                passengerLogin.style.display = 'block';
+                passengerRegister.style.display = 'none';
+            }
+        }
+
+        // Forgot Password
+        function showForgotPassword() {
+            event.preventDefault();
+            document.getElementById('passenger-tab').style.display = 'none';
+            document.getElementById('admin-tab').style.display = 'none';
+            document.getElementById('forgot-password').style.display = 'block';
+        }
+
+        function hideForgotPassword() {
+            document.getElementById('forgot-password').style.display = 'none';
+            document.getElementById('passenger-tab').style.display = 'block';
+        }
+
+        // Handle Passenger Login
+        function handlePassengerLogin(event) {
+            event.preventDefault();
+            const email = document.getElementById('passenger-email').value;
+            const password = document.getElementById('passenger-password').value;
+            
+            // Validate inputs
+            if (!email || !password) {
+                showNotification('error', 'Please fill in all fields');
+                return;
+            }
+            
+            // Get registered passengers from localStorage
+            const registeredUsers = JSON.parse(localStorage.getItem('registeredUsers') || '[]');
+            const user = registeredUsers.find(u => u.email === email && u.password === password);
+            
+            if (user) {
+                // Store user session
+                localStorage.setItem('userType', 'passenger');
+                localStorage.setItem('userEmail', email);
+                localStorage.setItem('userName', user.name);
+                localStorage.setItem('userPhone', user.phone);
+                localStorage.setItem('isLoggedIn', 'true');
+                localStorage.setItem('userId', user.id);
+                localStorage.setItem('loginTime', new Date().getTime());
+                
+                console.log('Passenger Login Successful:', user);
+                showNotification('success', '✓ Login successful! Redirecting...');
+                
+                setTimeout(() => {
+                    window.location.href = 'passenger-dashboard.html';
+                }, 1500);
+            } else {
+                showNotification('error', 'Invalid email or password. Please check your credentials.');
+            }
+        }
+
+        // Handle Passenger Register
+        function handlePassengerRegister(event) {
+            event.preventDefault();
+            const name = document.getElementById('passenger-name').value;
+            const phone = document.getElementById('passenger-phone').value;
+            const email = document.getElementById('passenger-reg-email').value;
+            const password = document.getElementById('passenger-reg-password').value;
+            const confirmPassword = document.getElementById('passenger-confirm-password').value;
+            
+            // Validate inputs
+            if (!name || !phone || !email || !password || !confirmPassword) {
+                showNotification('error', 'Please fill in all fields');
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                showNotification('error', 'Passwords do not match!');
+                return;
+            }
+            
+            if (password.length < 6) {
+                showNotification('error', 'Password must be at least 6 characters');
+                return;
+            }
+            
+            // Check if email already exists
+            const registeredUsers = JSON.parse(localStorage.getItem('registeredUsers') || '[]');
+            if (registeredUsers.find(u => u.email === email)) {
+                showNotification('error', 'Email already registered');
+                return;
+            }
+            
+            // Create new user
+            const newUser = {
+                id: 'USR-' + Date.now(),
+                name: name,
+                phone: phone,
+                email: email,
+                password: password,
+                createdAt: new Date().toISOString()
+            };
+            
+            // Save to localStorage
+            registeredUsers.push(newUser);
+            localStorage.setItem('registeredUsers', JSON.stringify(registeredUsers));
+            
+            console.log('Passenger Registered:', newUser);
+            showNotification('success', '✓ Account created successfully! Logging in...');
+            
+            // Auto-login after registration
+            setTimeout(() => {
+                localStorage.setItem('userType', 'passenger');
+                localStorage.setItem('userEmail', email);
+                localStorage.setItem('userName', name);
+                localStorage.setItem('userPhone', phone);
+                localStorage.setItem('isLoggedIn', 'true');
+                localStorage.setItem('userId', newUser.id);
+                localStorage.setItem('loginTime', new Date().getTime());
+                
+                window.location.href = 'passenger-dashboard.html';
+            }, 1500);
+        }
+
+        // Handle Admin Login
+        function handleAdminLogin(event) {
+            event.preventDefault();
+            const email = document.getElementById('admin-email').value;
+            const password = document.getElementById('admin-password').value;
+            
+            // Admin credentials
+            const adminEmail = 'muna@gmail.com';
+            const adminPassword = 'admin';
+            
+            // Validate credentials
+            if (email === adminEmail && password === adminPassword) {
+                // Store admin session
+                localStorage.setItem('userType', 'admin');
+                localStorage.setItem('userEmail', email);
+                localStorage.setItem('userName', 'Admin Manager');
+                localStorage.setItem('isLoggedIn', 'true');
+                localStorage.setItem('loginTime', new Date().getTime());
+                
+                console.log('Admin Login Successful:', { email });
+                showNotification('success', '✓ Login successful! Redirecting...');
+                
+                setTimeout(() => {
+                    window.location.href = 'admin-dashboard.html';
+                }, 1500);
+            } else {
+                showNotification('error', '✗ Invalid email or password. Admin email: muna@gmail.com');
+            }
+        }
+
+        // Handle Password Reset
+        function handlePasswordReset(event) {
+            event.preventDefault();
+            const email = document.getElementById('reset-email').value;
+            
+            console.log('Password Reset:', { email });
+            showNotification('success', '✓ Reset link sent to your email!');
+            
+            setTimeout(() => {
+                hideForgotPassword();
+            }, 1500);
+        }
+
+        // Show Notification
+        function showNotification(type, message) {
+            const alertDiv = document.createElement('div');
+            alertDiv.className = `alert alert-${type === 'success' ? 'success' : 'error'}`;
+            alertDiv.innerHTML = message;
+            
+            const card = document.querySelector('.auth-card');
+            card.insertBefore(alertDiv, card.firstChild);
+            
+            setTimeout(() => alertDiv.remove(), 3000);
+        }
+    </script>
+</body>
+</html>
